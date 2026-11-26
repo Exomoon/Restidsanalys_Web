@@ -51,6 +51,9 @@
     });
     layers.forEach(layer => {
       const active = layer.dataset.mapKey === currentTheme;
+      if (active && !layer.getAttribute('src') && layer.dataset.src) {
+        layer.src = layer.dataset.src;
+      }
       layer.classList.toggle('is-active', active);
       layer.setAttribute('aria-hidden', String(!active));
       layer.alt = active ? `Räckviddsanalys Stockholm – ${light ? 'ljus' : 'mörk'} karta` : '';
@@ -76,6 +79,14 @@
     });
   });
 
+  function preloadAlternateLayer() {
+    layers.forEach(layer => {
+      if (!layer.getAttribute('src') && layer.dataset.src) layer.src = layer.dataset.src;
+    });
+  }
+
+  themeToggle.addEventListener('pointerenter', preloadAlternateLayer, { once: true });
+  themeToggle.addEventListener('focusin', preloadAlternateLayer, { once: true });
   themeToggle.addEventListener('click', () => {
     currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
     render();

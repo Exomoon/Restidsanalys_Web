@@ -27,6 +27,9 @@
   <meta name="twitter:image" content="https://www.restidsanalys.se/assets/images/landing-product-overview.png">
 
   <link rel="icon" type="image/svg+xml" href="assets/svg/restidsanalys-logo-symbol.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300..900;1,14..32,300..900&display=swap">
   <link rel="stylesheet" href="original.css">
   <link rel="stylesheet" href="assets/vendor/maplibre-gl.css">
   <link rel="stylesheet" href="palette.css">
@@ -121,8 +124,8 @@
     <!-- HERO -->
     <section class="hero">
       <div class="hero-media">
-        <video class="hero-video" autoplay muted loop playsinline preload="metadata" aria-label="Kartvy Restidsanalys">
-          <source src="assets/video/hero.mp4" type="video/mp4">
+        <video class="hero-video" autoplay muted loop playsinline preload="none" poster="assets/video/hero-poster.webp" aria-label="Kartvy Restidsanalys">
+          <source src="assets/video/hero-web.mp4" type="video/mp4">
         </video>
       </div>
       <div class="hero-overlay"></div>
@@ -181,7 +184,7 @@
             <span class="app-frame-dot"></span>
             <span class="app-frame-bar-title">Restidsanalys — arbetsytan</span>
           </div>
-          <img class="app-frame-img" src="assets/images/landing-product-overview.png" alt="Restidsanalys GIS-plattform med isokronkarta för tillgänglighetsanalys och berörd befolkning">
+          <img class="app-frame-img" src="assets/images/landing-product-overview.webp" width="2558" height="1318" loading="lazy" decoding="async" alt="Restidsanalys GIS-plattform med isokronkarta för tillgänglighetsanalys och berörd befolkning">
         </div>
       </div>
     </section>
@@ -189,7 +192,7 @@
     <!-- RÄCKVIDD -->
     <section id="reach" class="feature-block wide">
       <div class="feature-inner">
-        <iframe id="reach-frame" class="crisis-frame" src="reach.html" title="Färdigt exempel: räckvidd med kollektivtrafik och gång i Stockholm" scrolling="no"></iframe>
+        <iframe id="reach-frame" class="crisis-frame" src="reach.html" loading="lazy" title="Färdigt exempel: räckvidd med kollektivtrafik och gång i Stockholm" scrolling="no"></iframe>
         <div class="feature-text">
           <span class="kicker">Räckvidd</span>
           <h2>Vad nås inom vald restid?</h2>
@@ -226,7 +229,7 @@
     <!-- KRIS & STÖRNING -->
     <section id="crisis" class="feature-block alt wide">
       <div class="feature-inner">
-        <iframe id="crisis-frame" class="crisis-frame" src="crisis.html" title="Färdigt exempel: jämförelse före och efter vägavstängning i Karlstad" scrolling="no"></iframe>
+        <iframe id="crisis-frame" class="crisis-frame" src="crisis.html" loading="lazy" title="Färdigt exempel: jämförelse före och efter vägavstängning i Karlstad" scrolling="no"></iframe>
         <div class="feature-text">
           <span class="kicker">Kris &amp; störning</span>
           <h2>Vad händer när en väg eller bro stängs?</h2>
@@ -256,7 +259,7 @@
     <!-- FÖRSTÄRKNING -->
     <section id="reinforcement" class="feature-block wide">
       <div class="feature-inner">
-        <iframe id="reinforcement-frame" class="crisis-frame" src="reinforcement.html" title="Färdigt exempel: nåbarhet före och efter ny förbindelse i Gävle" scrolling="no"></iframe>
+        <iframe id="reinforcement-frame" class="crisis-frame" src="reinforcement.html" loading="lazy" title="Färdigt exempel: nåbarhet före och efter ny förbindelse i Gävle" scrolling="no"></iframe>
         <div class="feature-text">
           <span class="kicker">Förstärkning</span>
           <h2>Vad förändras när en ny förbindelse tillkommer?</h2>
@@ -539,7 +542,7 @@
     </div>
     <div id="om-restidsanalys" class="footer-about">
       <p>
-        <strong>Om Restidsanalys:</strong> Restidsanalys (<a href="https://www.restidsanalys.se/">www.restidsanalys.se</a>) är en självständigt utvecklad svensk GIS-plattform för restidsanalys, tillgänglighetsanalys och geografisk simulering. Plattformen är skapad, utvecklad och ägd av Ronnie Utter, med fokus på samhällsplanering, infrastruktur och civil beredskap. Samtliga immateriella rättigheter till plattformen och dess innehåll tillhör upphovsmannen Ronnie Utter.
+        <strong>Om Restidsanalys:</strong> Restidsanalys (<a href="https://www.restidsanalys.se/">www.restidsanalys.se</a>) är en självständigt utvecklad svensk GIS-plattform för restidsanalys, tillgänglighetsanalys och geografisk simulering. Plattformen är skapad, utvecklad och ägd av Ronnie Utter, med fokus på samhällsplanering, infrastruktur och civil beredskap. Samtliga immateriella rättigheter till de egenutvecklade delarna av Restidsanalys tillhör Ronnie Utter.
       </p>
     </div>
   </footer>
@@ -645,8 +648,8 @@
       window.location.href = "mailto:support@restidsanalys.se?subject=" + encodeURIComponent("Kontakt - Restidsanalys") + "&body=" + encodeURIComponent(body);
     });
   </script>
-<script src="assets/vendor/maplibre-gl.js"></script>
-<script src="assets/coverage-data.js"></script>
+<script src="assets/vendor/maplibre-gl.js" defer></script>
+<script src="assets/coverage-data.js" defer></script>
 <script>
 const crisisFrame = document.getElementById('crisis-frame');
 const reinforcementFrame = document.getElementById('reinforcement-frame');
@@ -666,6 +669,7 @@ window.addEventListener('message', event => {
   }
 });
 
+function initCoverageMap() {
 const coverageMap = document.getElementById('coverage-map');
 if (coverageMap && window.maplibregl && window.PREMIUM_COVERAGE) {
   const coverageName = document.getElementById('coverage-region-name');
@@ -862,6 +866,12 @@ if (coverageMap && window.maplibregl && window.PREMIUM_COVERAGE) {
       coverageTooltip.hidden = true;
     }
   });
+}
+}
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initCoverageMap);
+} else {
+  initCoverageMap();
 }
 </script>
 </body>
