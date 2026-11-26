@@ -3,12 +3,97 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Restidsanalys – analysera tillgänglighet i tid</title>
-  <meta name="description" content="Analysera nåbarhet, vägavstängningar och nya förbindelser. Restidsanalys visar restid, berörd befolkning och konsekvenser på karta som stöd för planering och beredskap.">
+  <title>Restidsanalys – GIS, tillgänglighetsanalys och beredskap</title>
+  <meta name="description" content="Webbaserat GIS-verktyg för restidsanalys, isokroner och samhällsplanering. Analysera tillgänglighet, vägavstängningar och berörd befolkning.">
+  <meta name="author" content="Ronnie Utter">
+  <meta name="copyright" content="© 2026 Ronnie Utter – Restidsanalys">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+  <link rel="canonical" href="https://www.restidsanalys.se/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="sv_SE">
+  <meta property="og:site_name" content="Restidsanalys">
+  <meta property="og:title" content="Restidsanalys – GIS, tillgänglighetsanalys och beredskap">
+  <meta property="og:description" content="Webbaserat GIS-verktyg för restidsanalys, isokroner och samhällsplanering. Analysera tillgänglighet, vägavstängningar och berörd befolkning.">
+  <meta property="og:url" content="https://www.restidsanalys.se/">
+  <meta property="og:image" content="https://www.restidsanalys.se/assets/images/landing-product-overview.png">
+  <meta property="og:image:width" content="2558">
+  <meta property="og:image:height" content="1318">
+  <meta property="og:image:alt" content="Restidsanalys GIS-plattform med isokronkarta för tillgänglighetsanalys och berörd befolkning">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Restidsanalys – GIS, tillgänglighetsanalys och beredskap">
+  <meta name="twitter:description" content="Webbaserat GIS-verktyg för restidsanalys, isokroner och samhällsplanering. Analysera tillgänglighet, vägavstängningar och berörd befolkning.">
+  <meta name="twitter:image" content="https://www.restidsanalys.se/assets/images/landing-product-overview.png">
+
   <link rel="icon" type="image/svg+xml" href="assets/svg/restidsanalys-logo-symbol.svg">
   <link rel="stylesheet" href="original.css">
   <link rel="stylesheet" href="assets/vendor/maplibre-gl.css">
   <link rel="stylesheet" href="palette.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://www.restidsanalys.se/#ronnie-utter",
+        "name": "Ronnie Utter",
+        "sameAs": [
+          "https://www.linkedin.com/in/fme-dev/"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://www.restidsanalys.se/#website",
+        "url": "https://www.restidsanalys.se/",
+        "name": "Restidsanalys",
+        "inLanguage": "sv-SE",
+        "creator": { "@id": "https://www.restidsanalys.se/#ronnie-utter" },
+        "copyrightHolder": { "@id": "https://www.restidsanalys.se/#ronnie-utter" },
+        "copyrightYear": 2026,
+        "publisher": { "@id": "https://www.restidsanalys.se/#ronnie-utter" }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://www.restidsanalys.se/#software",
+        "name": "Restidsanalys",
+        "url": "https://www.restidsanalys.se/",
+        "mainEntityOfPage": { "@id": "https://www.restidsanalys.se/#webpage" },
+        "applicationCategory": "BusinessApplication",
+        "applicationSubCategory": "Geographic Information System (GIS)",
+        "operatingSystem": "Web",
+        "browserRequirements": "Requires HTML5 and JavaScript",
+        "inLanguage": "sv-SE",
+        "description": "Restidsanalys är en självständigt utvecklad svensk GIS-plattform för restidsanalys, tillgänglighetsanalys och geografisk simulering. Plattformen är skapad, utvecklad och ägd av Ronnie Utter, med fokus på samhällsplanering, infrastruktur och civil beredskap.",
+        "keywords": "restidsanalys, GIS, tillgänglighetsanalys, isokroner, isokronanalys, nåbarhetsanalys, samhällsplanering, infrastrukturplanering, civil beredskap, krisberedskap, vägavstängningar",
+        "featureList": [
+          "Räckvidds- och isokronanalys för gång, cykel, bil och kollektivtrafik",
+          "Konsekvensanalys och störningssimulering vid väg- och broavstängningar",
+          "Förstärkningsanalys för nya väg- och kollektivtrafikförbindelser",
+          "Befolkningsanalys och tillgänglighet till samhällsservice med egna servicepunkter"
+        ],
+        "author": { "@id": "https://www.restidsanalys.se/#ronnie-utter" },
+        "creator": { "@id": "https://www.restidsanalys.se/#ronnie-utter" },
+        "copyrightHolder": { "@id": "https://www.restidsanalys.se/#ronnie-utter" },
+        "copyrightYear": 2026
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://www.restidsanalys.se/#webpage",
+        "url": "https://www.restidsanalys.se/",
+        "name": "Restidsanalys – GIS, tillgänglighetsanalys och beredskap",
+        "description": "Webbaserat GIS-verktyg för restidsanalys, isokroner och samhällsplanering. Analysera tillgänglighet, vägavstängningar och berörd befolkning.",
+        "isPartOf": { "@id": "https://www.restidsanalys.se/#website" },
+        "about": { "@id": "https://www.restidsanalys.se/#software" },
+        "mainEntity": { "@id": "https://www.restidsanalys.se/#software" },
+        "author": { "@id": "https://www.restidsanalys.se/#ronnie-utter" },
+        "copyrightHolder": { "@id": "https://www.restidsanalys.se/#ronnie-utter" },
+        "inLanguage": "sv-SE"
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
 
@@ -87,7 +172,7 @@
       <div class="overview-inner">
         <div class="overview-label">
           <span class="kicker">Arbetsytan</span>
-          <p>Välj plats, färdsätt och scenario. Granska resultatet på karta och ta vidare nyckeltalen till rapport.</p>
+          <p>Välj plats, färdsätt och scenario i vår GIS-plattform för samhällsplanering. Granska resultatet på karta och ta vidare nyckeltalen till rapport.</p>
         </div>
         <div class="app-frame overview-frame">
           <div class="app-frame-bar">
@@ -96,7 +181,7 @@
             <span class="app-frame-dot"></span>
             <span class="app-frame-bar-title">Restidsanalys — arbetsytan</span>
           </div>
-          <img class="app-frame-img" src="assets/images/landing-product-overview.png" alt="Restidsanalys produktöversikt — komplett applikationsvy">
+          <img class="app-frame-img" src="assets/images/landing-product-overview.png" alt="Restidsanalys GIS-plattform med isokronkarta för tillgänglighetsanalys och berörd befolkning">
         </div>
       </div>
     </section>
@@ -109,7 +194,7 @@
           <span class="kicker">Räckvidd</span>
           <h2>Vad nås inom vald restid?</h2>
           <p>
-            Se ett exempel på analys från Stockholm. Växla mellan färdiga tidsgränser och se hur många invånare och servicepunkter som nås.
+            Se ett exempel på tillgänglighetsanalys med isokroner från Stockholm. Växla mellan färdiga tidsgränser och se hur många invånare och servicepunkter som nås.
           </p>
           <div class="step-list">
             <div class="step-item">
@@ -443,12 +528,19 @@
         <img class="brand-mark small" src="assets/svg/restidsanalys-logo-symbol.svg" alt="" width="32" height="32">
         <span>Restidsanalys</span>
       </div>
-      <div>© 2026 Restidsanalys. Alla rättigheter förbehållna.</div>
+      <div>© 2026 Ronnie Utter – Restidsanalys. Alla rättigheter förbehållna.</div>
       <div>
+        <a href="#om-restidsanalys">Om Restidsanalys</a>
+        &ensp;·&ensp;
         <a href="mailto:support@restidsanalys.se">support@restidsanalys.se</a>
         &ensp;·&ensp;
         <a href="mailto:support@restidsanalys.se?subject=Ansvarsfriskrivning%20-%20Restidsanalys">Ansvarsfriskrivning</a>
       </div>
+    </div>
+    <div id="om-restidsanalys" class="footer-about">
+      <p>
+        <strong>Om Restidsanalys:</strong> Restidsanalys (<a href="https://www.restidsanalys.se/">www.restidsanalys.se</a>) är en självständigt utvecklad svensk GIS-plattform för restidsanalys, tillgänglighetsanalys och geografisk simulering. Plattformen är skapad, utvecklad och ägd av Ronnie Utter, med fokus på samhällsplanering, infrastruktur och civil beredskap. Samtliga immateriella rättigheter till plattformen och dess innehåll tillhör upphovsmannen Ronnie Utter.
+      </p>
     </div>
   </footer>
 

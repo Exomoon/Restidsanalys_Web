@@ -102,4 +102,10 @@
   .coverage-tooltip{display:none}
 }
 
+/* Diskret ägar- och produktbeskrivning i befintlig sidfot utan att ändra sidans design. */
+.footer-about{width:min(100%,1260px);margin:1.35rem auto 0;padding:1.15rem 2.5rem 0;border-top:1px solid rgba(159,190,204,.08);color:var(--faint);font-size:.78rem;line-height:1.65}
+.footer-about p{margin:0;max-width:78ch}
+.footer-about strong{color:var(--muted);font-weight:600}
+@media(max-width:680px){.footer-about{padding-left:1.25rem;padding-right:1.25rem}}
+
 @media(prefers-reduced-motion:reduce){.coverage-area{transition:none}}
